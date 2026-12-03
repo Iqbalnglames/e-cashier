@@ -65,4 +65,14 @@ class TransactionController extends Controller
             'success' => true,
         ]);
     }
+
+    public function history()
+    {
+        $transactions = Transaction::with('transaction_details.product')->paginate(20);
+        return response()->json([
+            'message' => 'data riwayat transaksi',
+            'success' => true,
+            'data' => $transactions,
+        ]);
+    }
 }

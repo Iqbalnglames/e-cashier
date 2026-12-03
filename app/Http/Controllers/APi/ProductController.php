@@ -5,6 +5,7 @@ namespace App\Http\Controllers\APi;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\Qris;
 use Illuminate\Http\Request;
 use Storage;
 
@@ -44,7 +45,6 @@ class ProductController extends Controller
             'purchase_price' => $request->purchase_price,
             'selling_price' => $request->selling_price,
             'category_id' => $request->category_id,
-
         ]);
 
         return response()->json([
@@ -90,17 +90,62 @@ class ProductController extends Controller
 
         $product->update($data);
 
-         return response()->json([
+        return response()->json([
             "success" => true,
             "message" => "data berhasil diupdate",
         ]);
     }
 
-    public function destroy(Product $product) {
+    public function destroy(Product $product)
+    {
         $product->delete();
 
         return response()->json([
             'message' => 'produk berhasil dihapus',
+            'success' => true
+        ]);
+    }
+
+    public function qris_show()
+    {
+        $qris = Qris::all();
+
+        return response()->json([
+            'message' => 'qris',
+            'success' => true,
+            'data' => $qris,
+        ]);
+    }
+
+    public function qris_detail($qris)
+    {
+        $qris = Qris::where('qris_name', $qris)->first();
+
+        return response()->json([
+            'message' => 'qris',
+            'success' => true,
+            'data' => $qris,
+        ]);
+    }
+
+    public function qris_upload(Request $request)
+    {
+        $request->validate([
+            'qris' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'payload' => 'required|string',
+        ]);
+
+        $image = $request->file('qris');
+        $imageName = $image->hashName();
+        Qris::create([
+            'qris_name' => $imageName,
+            'payload' => $request->payload,
+        ]);
+
+        $image->storeAs('qris', $image->hashName());
+
+        return response()->json([
+            'message' => 'qris berhasil disimpan',
             'success' => true
         ]);
     }
