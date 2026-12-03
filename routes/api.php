@@ -25,6 +25,7 @@ Route::delete('hapus-produk/{product}', [ProductController::class, 'destroy']);
 Route::post('tambah-produk', [ProductController::class, 'store']);
 
 Route::post('transaksi', [TransactionController::class, 'store']);
+Route::put('transaksi/{transaction}', [TransactionController::class, 'update']);
 Route::get('riwayat-transaksi', [TransactionController::class, 'history']);
 
 Route::post('upload-qris', [ProductController::class, 'qris_upload']);
