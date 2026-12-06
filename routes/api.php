@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\APi\CategoryController;
+use App\Http\Controllers\APi\MemberController;
 use App\Http\Controllers\APi\ProductController;
 use App\Http\Controllers\APi\TransactionController;
 use App\Http\Controllers\Api\WhatsAppController;
@@ -32,3 +33,4 @@ Route::post('upload-qris', [ProductController::class, 'qris_upload']);
 Route::get('show-qris', [ProductController::class, 'qris_show']);
 Route::get('show-qris/{qris}', [ProductController::class, 'qris_detail']);
 
+Route::post('tambah-member', [MemberController::class, 'store']);
