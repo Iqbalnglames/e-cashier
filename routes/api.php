@@ -3,6 +3,7 @@
 use App\Http\Controllers\APi\CategoryController;
 use App\Http\Controllers\APi\MemberController;
 use App\Http\Controllers\APi\ProductController;
+use App\Http\Controllers\APi\TrackingController;
 use App\Http\Controllers\APi\TransactionController;
 use App\Http\Controllers\Api\WhatsAppController;
 use Illuminate\Http\Request;
@@ -28,6 +29,8 @@ Route::post('tambah-produk', [ProductController::class, 'store']);
 Route::post('transaksi', [TransactionController::class, 'store']);
 Route::put('transaksi/{transaction}', [TransactionController::class, 'update']);
 Route::get('riwayat-transaksi', [TransactionController::class, 'history']);
+Route::get('tracking-transaksi/{invoice}', [TrackingController::class, 'track_order']);
+Route::put('update-status/{transaction}', [TrackingController::class, 'update_status']);
 
 Route::post('upload-qris', [ProductController::class, 'qris_upload']);
 Route::get('show-qris', [ProductController::class, 'qris_show']);

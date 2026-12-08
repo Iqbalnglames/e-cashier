@@ -13,7 +13,9 @@ return new class extends Migration
     {
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
-            // $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->string('name');
+            $table->string('wa_number');
+            $table->string('transaction_number');
             $table->string('transaction_date');
             $table->string('total_price');
             $table->string('total_profit');

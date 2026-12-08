@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('transactions', function (Blueprint $table) {
-            $table->string('notes');
-            $table->string('payment_method');
+            $table->string('notes')->nullable();
+            $table->string('payment_method')->nullable();
             $table->string('payment_status')->default('pending');
         });
     }

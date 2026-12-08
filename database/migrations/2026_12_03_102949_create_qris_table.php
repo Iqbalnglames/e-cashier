@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('qris', function (Blueprint $table) {
             $table->id();
             $table->string('qris_name');
+            $table->text('payload');
             $table->timestamps();
         });
     }
