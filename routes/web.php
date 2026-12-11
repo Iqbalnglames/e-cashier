@@ -5,6 +5,10 @@ use App\Http\Controllers\DailySummaryController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\AuthController;
+
+Route::post('login', [AuthController::class, 'login']);
+Route::post('logout', [AuthController::class, 'logout']);
 
 Route::get('data-produk', [ProductController::class, 'index'])->name('data-produk');
 Route::get('tambah-produk', [ProductController::class, 'create'])->name('tambah-produk');
